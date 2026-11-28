@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Dede Rena 🎂</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: #fff;
+  }
+
+  /* --- BACKGROUND EFEK (Bintang & Balon) --- */
+  .stars, .balloons {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0;
+  }
+  .star {
+    position: absolute; background: white; border-radius: 50%;
+    animation: twinkle 3s infinite ease-in-out;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.5); }
+  }
+  .balloon {
+    position: absolute; bottom: -150px; width: 50px; height: 65px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: floatUp linear infinite; opacity: 0.8;
+  }
+  .balloon::after {
+    content: ''; position: absolute; bottom: -10px; left: 50%;
+    width: 1px; height: 40px; background: rgba(255,255,255,0.5);
+  }
+  @keyframes floatUp { to { transform: translateY(-120vh) rotate(10deg); } }
+
+  /* --- HALAMAN 1: UCAPAN --- */
+  #page1 {
+    position: relative; z-index: 1;
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh; padding: 20px;
+    transition: opacity 1s ease, transform 1s ease;
+  }
+  #page1.hide {
+    opacity: 0; transform: scale(1.1); pointer-events: none; position: absolute;
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 24px; padding: 40px 30px; max-width: 800px; width: 100%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    animation: fadeIn 1.2s ease; text-align: center;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .cake-emoji {
+    font-size: 90px; display: inline-block;
+    animation: bounce 2s infinite ease-in-out;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-15px) rotate(5deg); }
+  }
+
+  h1 {
+    font-size: 2.8rem; margin: 15px 0;
+    background: linear-gradient(90deg, #ff6b9d, #ffd93d, #6bcbff, #ff6b9d);
+    background-size: 300% auto; -webkit-background-clip: text;
+    background-clip: text; -webkit-text-fill-color: transparent;
+    animation: shine 3s linear infinite; line-height: 1.2;
+  }
+  @keyframes shine { to { background-position: 300% center; } }
+
+  .subtitle { font-size: 1.1rem; color: #b8c5d6; margin-bottom: 10px; letter-spacing: 0.5px; }
+  .divider {
+    width: 80px; height: 3px; background: linear-gradient(90deg, #ff6b9d, #ffd93d);
+    border-radius: 3px; margin: 25px auto;
+  }
+  .message {
+    font-size: 1.05rem; line-height: 1.9; color: #e0e7f1;
+    max-width: 550px; margin: 0 auto 30px; text-align: center;
+  }
+  .message strong { color: #ffd93d; }
+
+  .btn-next {
+    display: inline-block; padding: 16px 40px; font-size: 1.1rem; font-weight: 600;
+    color: #fff; background: linear-gradient(135deg, #ff6b9d, #c44569);
+    border: none; border-radius: 50px; cursor: pointer;
+    box-shadow: 0 10px 30px rgba(255, 107, 157, 0.4);
+    transition: all 0.3s ease; letter-spacing: 0.5px;
+    animation: pulseBtn 2s infinite;
+  }
+  @keyframes pulseBtn {
+    0% { box-shadow: 0 0 0 0 rgba(255, 107, 157, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(255, 107, 157, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 107, 157, 0); }
+  }
+  .btn-next:hover {
+    transform: translateY(-3px) scale(1.05);
+  }
+
+  /* --- HALAMAN 2: BUKA KADO --- */
+  #page2 {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    z-index: 10; opacity: 0; pointer-events: none;
+    transition: opacity 1s ease;
+    background: radial-gradient(circle at center, #2a0845 0%, #1a1a2e 100%);
+    padding: 20px;
+  }
+  #page2.show { opacity: 1; pointer-events: auto; }
+
+  .page2-title {
+    font-size: 2rem; font-weight: 800; color: #fff; text-align: center;
+    text-shadow: 0 0 20px #ff6b9d; margin-bottom: 20px;
+    animation: popIn 0.8s ease forwards; opacity: 0;
+  }
+  @keyframes popIn {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  /* Kotak Kado 3D */
+  .gift-box-wrapper {
+    position: relative; cursor: pointer; margin-top: 20px;
+    animation: giftFloat 2.5s ease-in-out infinite;
+    transition: transform 0.2s ease;
+  }
+  .gift-box-wrapper:active { transform: scale(0.95); }
+  @keyframes giftFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+  
+  .gift-box {
+    position: relative; width: 180px; height: 150px; margin: 0 auto;
+  }
+  
+  /* Badan Kado */
+  .gift-body {
+    position: absolute; bottom: 0; left: 0; width: 100%; height: 120px;
+    background: linear-gradient(135deg, #ff6b9d, #c44569);
+    border-radius: 10px; box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  }
+  /* Pita Vertikal Badan */
+  .gift-body::after {
+    content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 30px; height: 100%; background: #ffd93d;
+  }
+
+  /* Tutup Kado */
+  .gift-lid {
+    position: absolute; top: 10px; left: -10px; width: 200px; height: 40px;
+    background: linear-gradient(135deg, #ffd93d, #f39c12);
+    border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    z-index: 2; transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-origin: bottom left;
+  }
+  /* Pita Vertikal Tutup */
+  .gift-lid::after {
+    content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 30px; height: 100%; background: #ff6b9d;
+  }
+
+  /* Pita Atas (Bunga) */
+  .gift-bow {
+    position: absolute; top: -30px; left: 50%; transform: translateX(-50%);
+    width: 80px; height: 40px; z-index: 3;
+    transition: all 0.8s ease;
+  }
+  .gift-bow::before, .gift-bow::after {
+    content: ''; position: absolute; width: 40px; height: 40px;
+    background: #ffd93d; border-radius: 50% 50% 0 50%;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+  }
+  .gift-bow::before { left: 0; transform: rotate(-45deg); }
+  .gift-bow::after { right: 0; transform: rotate(45deg) scaleX(-1); }
+
+  /* Animasi pas kado dibuka */
+  .gift-box.open .gift-lid {
+    transform: translateY(-150px) rotate(-20deg);
+    opacity: 0;
+  }
+  .gift-box.open .gift-bow {
+    transform: translate(-50%, -150px) rotate(20deg);
+    opacity: 0;
+  }
+  .gift-box.open .gift-body {
+    animation: shakeOpen 0.5s forwards;
+  }
+  @keyframes shakeOpen {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    50% { transform: translateX(10px); }
+    75% { transform: translateX(-10px); }
+    100% { transform: translateX(0); }
+  }
+
+  /* Teks Klik Buka */
+  .click-hint {
+    margin-top: 30px; font-size: 1.1rem; color: #ffd93d; font-weight: 600;
+    animation: blink 1.5s infinite; text-align: center;
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* Pesan Kejutan (Muncul setelah kado dibuka) */
+  .surprise-message {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.5);
+    width: 90%; max-width: 500px; padding: 40px 30px;
+    background: rgba(26, 26, 46, 0.95); backdrop-filter: blur(15px);
+    border: 2px solid #ff6b9d; border-radius: 24px;
+    box-shadow: 0 0 50px rgba(255, 107, 157, 0.5);
+    opacity: 0; pointer-events: none; transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 20; text-align: center;
+  }
+  .surprise-message.show {
+    opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) scale(1);
+  }
+  .surprise-message h2 {
+    font-size: 2rem; color: #ffd93d; margin-bottom: 20px;
+  }
+  .surprise-message p {
+    font-size: 1.1rem; line-height: 1.8; color: #e0e7f1;
+  }
+  .surprise-message strong { color: #ff6b9d; }
+
+  /* Confetti */
+  .confetti {
+    position: fixed; width: 10px; height: 10px; top: -10px;
+    z-index: 999; pointer-events: none;
+  }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 2rem; }
+    .cake-emoji { font-size: 70px; }
+    .card { padding: 30px 20px; }
+    .message { font-size: 0.95rem; }
+    .gift-box { width: 150px; height: 130px; }
+    .gift-body { height: 100px; }
+    .gift-lid { width: 170px; height: 35px; top: 15px; left: -10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+<div class="balloons" id="balloons"></div>
+
+<!-- ================= HALAMAN 1: UCAPAN ================= -->
+<div id="page1">
+  <div class="card">
+    <div class="cake-emoji">🎂</div>
+    <p class="subtitle">Selamat Ulang Tahun</p>
+    <h1>Dede Rena 💖</h1>
+    <div class="divider"></div>
+
+    <p class="message">
+      Selamat ulang tahun ya, <strong>Dede Rena</strong>! 🎉<br><br>
+      Hari ini spesial banget, karena hari ini dunia merayakan
+      hadirnya seseorang yang paling aku sayang — <strong>kamu</strong>. 💕<br><br>
+      Semoga di umur yang baru ini, semua mimpi kamu pelan-pelan jadi nyata,
+      kesehatan terus, rezeki lancar, dan bahagia selalu menyertai kamu.
+      Jangan pernah lupa kalau ada <strong>aku</strong> yang selalu support kamu dari sini. 🫶
+    </p>
+
+    <button class="btn-next" onclick="goToGift()">
+      🎁 Lanjut ke Kado
+    </button>
+  </div>
+</div>
+
+<!-- ================= HALAMAN 2: BUKA KADO ================= -->
+<div id="page2">
+  <h1 class="page2-title">Ada Kado Spesial Buat Kamu! 🎁</h1>
+  
+  <!-- Kotak Kado -->
+  <div class="gift-box-wrapper" onclick="openGift()">
+    <div class="gift-box" id="giftBox">
+      <div class="gift-bow"></div>
+      <div class="gift-lid"></div>
+      <div class="gift-body"></div>
+    </div>
+  </div>
+
+  <p class="click-hint" id="clickHint">👆 Klik kadonya buat buka!</p>
+
+  <!-- Pesan Rahasia setelah kado dibuka -->
+  <div class="surprise-message" id="surpriseMsg">
+    <h2>🎉 SURPRISE! 🎉</h2>
+    <p>
+      "Dede Rena, makasih ya udah jadi salah satu bagian terbaik
+      di hidup aku. Aku sayang banget sama kamu, lebih dari yang
+      bisa aku tulis di sini. <br><br>
+      Semoga kamu suka kadonya ya! (Kado virtual ini cuma pembuka, 
+      kado aslinya nanti aku kasih langsung! 😉)<br><br>
+      Sekali lagi, <strong>Happy Birthday!</strong> Keep shining, keep smiling. 
+      Aku selalu ada buat kamu. 💖🎂"
+      <br><br>— Dari aku yang paling sayang kamu 🫶
+    </p>
+  </div>
+</div>
+
+<script>
+  /* --- LOGIKA BACKGROUND --- */
+  const starsContainer = document.getElementById('stars');
+  for (let i = 0; i < 80; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    const size = Math.random() * 3 + 1;
+    star.style.width = size + 'px'; star.style.height = size + 'px';
+    star.style.left = Math.random() * 100 + '%';
+    star.style.top = Math.random() * 100 + '%';
+    star.style.animationDelay = Math.random() * 3 + 's';
+    starsContainer.appendChild(star);
+  }
+
+  const balloonsContainer = document.getElementById('balloons');
+  const colors = ['#ff6b9d', '#ffd93d', '#6bcbff', '#a78bfa', '#ff9a76', '#7bed9f'];
+  for (let i = 0; i < 12; i++) {
+    const balloon = document.createElement('div');
+    balloon.className = 'balloon';
+    balloon.style.left = Math.random() * 100 + '%';
+    balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
+    balloon.style.animationDuration = (Math.random() * 8 + 10) + 's';
+    balloon.style.animationDelay = Math.random() * 10 + 's';
+    balloon.style.width = (Math.random() * 30 + 40) + 'px';
+    balloon.style.height = (Math.random() * 40 + 55) + 'px';
+    balloonsContainer.appendChild(balloon);
+  }
+
+  /* --- LOGIKA PINDAH HALAMAN --- */
+  function goToGift() {
+    // Sembunyiin halaman 1, munculin halaman 2
+    document.getElementById('page1').classList.add('hide');
+    setTimeout(() => {
+      document.getElementById('page2').classList.add('show');
+    }, 800);
+  }
+
+  /* --- LOGIKA BUKA KADO --- */
+  let isGiftOpened = false; // Biar gak bisa diklik 2x
+
+  function openGift() {
+    if (isGiftOpened) return;
+    isGiftOpened = true;
+
+    const giftBox = document.getElementById('giftBox');
+    const clickHint = document.getElementById('clickHint');
+    const surpriseMsg = document.getElementById('surpriseMsg');
+
+    // 1. Animasi kado kebuka
+    giftBox.classList.add('open');
+    
+    // 2. Hilangin teks hint
+    clickHint.style.display = 'none';
+
+    // 3. Ledakan Confetti!
+    setTimeout(() => {
+      launchConfetti();
+      setTimeout(launchConfetti, 400);
+      setTimeout(launchConfetti, 800);
+
+      // 4. Munculin pesan rahasia
+      surpriseMsg.classList.add('show');
+    }, 600); // Tunggu animasi tutup kebuka dulu
+  }
+
+  /* --- LOGIKA CONFETTI --- */
+  function launchConfetti() {
+    const confettiColors = ['#ff6b9d', '#ffd93d', '#6bcbff', '#a78bfa', '#7bed9f', '#ff9a76'];
+    for (let i = 0; i < 120; i++) {
+      const confetti = document.createElement('div');
+      confetti.className = 'confetti';
+      confetti.style.left = Math.random() * 100 + 'vw';
+      confetti.style.background = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+      confetti.style.width = (Math.random() * 10 + 6) + 'px';
+      confetti.style.height = (Math.random() * 10 + 6) + 'px';
+      confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+      // Bikin bentuk bintang / kotak random
+      confetti.style.animation = `fall ${Math.random() * 2 + 2.5}s linear forwards`;
+      confetti.style.animationDelay = Math.random() * 0.8 + 's';
+      document.body.appendChild(confetti);
+      setTimeout(() => confetti.remove(), 5500);
+    }
+  }
+
+  // Tambahin keyframes fall ke head
+  const styleSheet = document.createElement('style');
+  styleSheet.textContent = `
+    @keyframes fall {
+      to { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+  `;
+  document.head.appendChild(styleSheet);
+</script>
+
+</body>
+</html>
